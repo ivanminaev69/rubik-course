@@ -65,7 +65,7 @@ export function initAuthMenu() {
     const update = (user) => {
         if (user) {
             loginLink.textContent = '👤 ' + (user.displayName || user.email || 'Профиль');
-            loginLink.href = '#';
+            loginLink.href = 'profile.html';
             progressLink.style.display = 'block';
             logoutBtn.style.display = 'block';
         } else {
