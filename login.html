@@ -45,6 +45,26 @@
         .login-links a:hover { text-decoration: underline; }
         
         .divider { text-align: center; margin: 20px 0; color: #888; font-size: 0.9rem; }
+        
+        /* New styles for auth forms */
+        .auth-form { display: none; }
+        .auth-form.active { display: block; }
+        .auth-form h2 { margin-bottom: 20px; }
+        .btn-google {
+            width: 100%; background-color: white; color: #333; border: 2px solid #ddd; padding: 12px;
+            border-radius: 5px; font-size: 1rem; cursor: pointer; font-weight: bold;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-google:hover { background-color: #f8f9fa; border-color: #ccc; }
+        .error-message { color: #e74c3c; text-align: center; margin-top: 15px; font-size: 0.9rem; }
+        .auth-switch { text-align: center; margin-top: 20px; font-size: 0.9rem; }
+        .auth-switch a { color: #3498db; text-decoration: none; }
+        .auth-switch a:hover { text-decoration: underline; }
+        .user-info { text-align: center; padding: 20px; }
+        .user-email { font-weight: bold; color: #2c3e50; margin: 10px 0; }
+        .btn-logout { background-color: #e74c3c; }
+        .btn-logout:hover { background-color: #c0392b; }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
@@ -69,48 +89,210 @@
 
     <main>
         <div class="card">
-            <h2>Вход в аккаунт</h2>
-            
-            <form id="login-form">
-                <div class="form-group">
-                    <label for="login">Логин или Email</label>
-                    <input type="text" id="login" name="login" placeholder="Введите логин или email" required autocomplete="username">
+            <!-- Not logged in state -->
+            <div id="auth-container">
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <h2>Войти</h2>
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" name="email" required placeholder="Введите email" autocomplete="email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Пароль</label>
+                        <input type="password" id="login-password" name="password" required placeholder="Введите пароль" autocomplete="current-password">
+                    </div>
+                    
+                    <button type="submit" class="btn">Войти</button>
+                </form>
+
+                <div class="divider">или</div>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form">
+                    <h2>Регистрация</h2>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" name="email" required placeholder="Введите email" autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Пароль</label>
+                        <input type="password" id="register-password" name="password" required placeholder="Введите пароль (мин. 6 символов)" autocomplete="new-password" minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">Подтвердите пароль</label>
+                        <input type="password" id="register-confirm" name="confirm" required placeholder="Повторите пароль" autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="btn">Зарегистрироваться</button>
+                </form>
+
+                <div class="divider">или войти через</div>
+
+                <!-- Google Sign In -->
+                <button type="button" id="google-signin" class="btn btn-google">
+                    <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    <span>Google</span>
+                </button>
+
+                <div class="auth-switch">
+                    <p id="switch-text">Нет аккаунта? <a href="#" id="switch-link">Зарегистрироваться</a></p>
                 </div>
-                
-                <div class="form-group">
-                    <label for="password">Пароль</label>
-                    <input type="password" id="password" name="password" placeholder="Введите пароль" required autocomplete="current-password">
+                <p id="error-message" class="error-message"></p>
+            </div>
+
+            <!-- Logged in state -->
+            <div id="user-container" class="hidden">
+                <div class="user-info">
+                    <h2>Личный кабинет</h2>
+                    <p>Вы вошли как:</p>
+                    <p class="user-email" id="user-email"></p>
+                    <button type="button" id="logout-btn" class="btn btn-logout">Выйти</button>
                 </div>
-                
-                <button type="submit" class="btn">Войти</button>
-            </form>
-            
-            <div class="divider">или</div>
-            
-            <div class="login-links">
-                <a href="#">Зарегистрироваться</a> | <a href="#">Забыли пароль?</a>
             </div>
         </div>
     </main>
 
-    <script>
+    <script type="module">
+        import { auth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, googleProvider, signOut, onAuthStateChanged } from './firebase-config.js';
+
         function toggleMenu() { document.getElementById('side-menu').classList.add('open'); }
         function closeMenu() { document.getElementById('side-menu').classList.remove('open'); }
-        
-        // Простая обработка формы входа
-        document.getElementById('login-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const login = document.getElementById('login').value;
-            const password = document.getElementById('password').value;
-            
-            if (login && password) {
-                // Здесь можно добавить реальную авторизацию
-                alert(`Вход выполнен!\nЛогин: ${login}`);
-                // Сохраняем в localStorage для демо
-                localStorage.setItem('userLogin', login);
-                window.location.href = 'index.html';
+        window.toggleMenu = toggleMenu;
+        window.closeMenu = closeMenu;
+
+        const authContainer = document.getElementById('auth-container');
+        const userContainer = document.getElementById('user-container');
+        const userEmailEl = document.getElementById('user-email');
+        const errorMessage = document.getElementById('error-message');
+
+        // Auth state observer
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // User is signed in
+                authContainer.classList.add('hidden');
+                userContainer.classList.remove('hidden');
+                userEmailEl.textContent = user.email;
+            } else {
+                // User is signed out
+                authContainer.classList.remove('hidden');
+                userContainer.classList.add('hidden');
             }
         });
+
+        // Switch between login/register
+        const switchLink = document.getElementById('switch-link');
+        const switchText = document.getElementById('switch-text');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        let isRegisterMode = false;
+
+        switchLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            isRegisterMode = !isRegisterMode;
+            if (isRegisterMode) {
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+                switchText.innerHTML = 'Уже есть аккаунт? <a href="#" id="switch-link">Войти</a>';
+                document.getElementById('switch-link').addEventListener('click', switchLinkHandler);
+            } else {
+                registerForm.classList.remove('active');
+                loginForm.classList.add('active');
+                switchText.innerHTML = 'Нет аккаунта? <a href="#" id="switch-link">Зарегистрироваться</a>';
+                document.getElementById('switch-link').addEventListener('click', switchLinkHandler);
+            }
+        });
+
+        function switchLinkHandler(e) {
+            e.preventDefault();
+            switchLink.click();
+        }
+        switchLink.addEventListener('click', switchLinkHandler);
+
+        // Show error
+        function showError(msg) {
+            errorMessage.textContent = msg;
+            errorMessage.style.display = 'block';
+        }
+        function hideError() {
+            errorMessage.textContent = '';
+            errorMessage.style.display = 'none';
+        }
+
+        // Email/Password Login
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideError();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                window.location.href = 'index.html';
+            } catch (err) {
+                showError(getErrorMessage(err.code));
+            }
+        });
+
+        // Email/Password Register
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideError();
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirm = document.getElementById('register-confirm').value;
+            
+            if (password !== confirm) {
+                showError('Пароли не совпадают');
+                return;
+            }
+            if (password.length < 6) {
+                showError('Пароль должен быть минимум 6 символов');
+                return;
+            }
+            
+            try {
+                await createUserWithEmailAndPassword(auth, email, password);
+                window.location.href = 'index.html';
+            } catch (err) {
+                showError(getErrorMessage(err.code));
+            }
+        });
+
+        // Google Sign In
+        document.getElementById('google-signin').addEventListener('click', async () => {
+            hideError();
+            try {
+                await signInWithPopup(auth, googleProvider);
+                window.location.href = 'index.html';
+            } catch (err) {
+                showError(getErrorMessage(err.code));
+            }
+        });
+
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            try {
+                await signOut(auth);
+            } catch (err) {
+                showError(getErrorMessage(err.code));
+            }
+        });
+
+        // Error messages in Russian
+        function getErrorMessage(code) {
+            switch (code) {
+                case 'auth/invalid-email': return 'Неверный формат email';
+                case 'auth/user-disabled': return 'Аккаунт отключен';
+                case 'auth/user-not-found': return 'Пользователь не найден';
+                case 'auth/wrong-password': return 'Неверный пароль';
+                case 'auth/email-already-in-use': return 'Email уже используется';
+                case 'auth/weak-password': return 'Слишком слабый пароль (мин. 6 символов)';
+                case 'auth/popup-closed-by-user': return 'Вход через Google отменен';
+                case 'auth/cancelled-popup-request': return 'Вход через Google отменен';
+                case 'auth/network-request-failed': return 'Ошибка сети. Проверьте подключение';
+                default: return 'Ошибка: ' + code;
+            }
+        }
     </script>
 </body>
 </html>
