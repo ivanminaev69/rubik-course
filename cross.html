@@ -128,39 +128,20 @@
         function toggleMenu() { document.getElementById('side-menu').classList.add('open'); }
         function closeMenu() { document.getElementById('side-menu').classList.remove('open'); }
 
-        // Update menu based on auth state
-        import { auth } from './firebase-config.js';
-        import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-
-        onAuthStateChanged(auth, (user) => {
-            const loginLink = document.getElementById('menu-login');
-            const progressLink = document.getElementById('menu-progress');
-            const logoutBtn = document.getElementById('menu-logout');
-            
-            if (user) {
-                loginLink.textContent = '👤 ' + (user.displayName || user.email || 'Профиль');
-                loginLink.href = '#';
-                progressLink.style.display = 'block';
-                logoutBtn.style.display = 'block';
-            } else {
-                loginLink.textContent = '👤 Личный кабинет';
-                loginLink.href = 'login.html';
-                progressLink.style.display = 'none';
-                logoutBtn.style.display = 'none';
-            }
-        });
-
-        async function logout() {
-            try {
-                await signOut(auth);
-                window.location.href = 'index.html';
-            } catch (error) {
-                console.error('Logout error:', error);
-                alert('Ошибка при выходе: ' + error.message);
-            }
-        }
-
         renderCard();
+    </script>
+    <script type="module">
+        import { requireAuth, initAuthMenu, doLogout } from './auth-guard.js';
+
+        // Защита страницы: редирект на login.html если не авторизован
+        requireAuth();
+
+        // Инициализация меню авторизации
+        initAuthMenu();
+
+        // Глобальная функция для кнопки выхода в меню
+        window.logout = doLogout;
+    </script>
     </script>
 </body>
 </html>
