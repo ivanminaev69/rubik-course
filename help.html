@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Помощь - Кубик Рубика</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; color: #333; margin: 0; padding: 0; line-height: 1.6; }
+        header { background-color: #2c3e50; color: white; padding: 1rem; display: flex; align-items: center; justify-content: space-between; }
+        .back-btn { color: white; text-decoration: none; font-size: 1.5rem; padding-right: 15px; }
+        .header-title { margin: 0; font-size: 1.2rem; flex-grow: 1; text-align: center; }
+        .menu-btn { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; padding: 0; padding-left: 15px; }
+
+        .side-menu {
+            position: fixed; top: 0; right: -260px; width: 250px; height: 100%; background-color: #2c3e50;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2); transition: right 0.3s ease; padding-top: 10px; z-index: 1000;
+            display: flex; flex-direction: column;
+        }
+        .side-menu.open { right: 0; }
+        .side-menu a { color: white; padding: 15px 20px; text-decoration: none; font-size: 1.1rem; border-bottom: 1px solid #34495e; }
+        .side-menu a:hover { background-color: #34495e; }
+        .side-menu .close-btn { font-size: 2rem; text-align: right; padding: 5px 20px; border: none; background: none; color: white; cursor: pointer; }
+
+        main { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; margin-top: 0; }
+        h3 { color: #2c3e50; margin-top: 20px; margin-bottom: 10px; }
+
+        .contact-item { display: flex; align-items: center; gap: 15px; padding: 15px 0; border-bottom: 1px solid #eee; }
+        .contact-item:last-child { border-bottom: none; }
+        .contact-icon { width: 40px; height: 40px; background: #3498db; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; flex-shrink: 0; }
+        .contact-info h4 { margin: 0 0 5px 0; color: #2c3e50; }
+        .contact-info p { margin: 0; color: #666; font-size: 0.95rem; }
+        .contact-info a { color: #3498db; text-decoration: none; }
+        .contact-info a:hover { text-decoration: underline; }
+
+        .faq-item { border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+        .faq-question { background: #f8f9fa; padding: 15px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: bold; color: #2c3e50; transition: background 0.2s; }
+        .faq-question:hover { background: #eef2f5; }
+        .faq-question::after { content: '+'; font-size: 1.5rem; color: #3498db; transition: transform 0.2s; }
+        .faq-item.open .faq-question::after { transform: rotate(45deg); }
+        .faq-answer { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; color: #555; line-height: 1.7; }
+        .faq-item.open .faq-answer { padding: 15px 20px; max-height: 500px; }
+
+        .btn { display: inline-block; background-color: #3498db; color: white; border: none; padding: 12px 24px; border-radius: 5px; font-size: 1rem; cursor: pointer; text-decoration: none; margin-top: 10px; }
+        .btn:hover { background-color: #2980b9; }
+        .btn-outline { background-color: transparent; color: #3498db; border: 2px solid #3498db; }
+        .btn-outline:hover { background-color: #3498db; color: white; }
+
+        .section { margin-bottom: 30px; }
+        .placeholder-text { color: #999; font-style: italic; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="back-btn">←</a>
+        <h2 class="header-title">Помощь и поддержка</h2>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </header>
+
+    <div id="side-menu" class="side-menu">
+        <button class="close-btn" onclick="closeMenu()">&times;</button>
+        <a href="index.html">🏠 Главная</a>
+        <a href="login.html" id="menu-login">👤 Личный кабинет</a>
+        <a href="#" id="menu-progress">📈 Мой прогресс</a>
+        <a href="index.html">📚 Этапы сборки</a>
+        <a href="#">📖 База формул</a>
+        <a href="#">⏱ Таймер</a>
+        <a href="#">⚙️ Настройки</a>
+        <a href="help.html">❓ Помощь</a>
+        <button class="close-btn" id="menu-logout" style="display:none; text-align:left; font-size:1.1rem;" onclick="logout()">🚪 Выйти</button>
+    </div>
+
+    <main>
+        <div class="card">
+            <h2>Связаться с нами</h2>
+            <p>Есть вопросы, предложения или нашли ошибку? Мы всегда на связи.</p>
+
+            <div class="contact-item">
+                <div class="contact-icon">✉️</div>
+                <div class="contact-info">
+                    <h4>Электронная почта</h4>
+                    <p><a href="mailto:support@rubik-course.example?subject=Вопрос%20по%20курсу%20Кубик%20Рубика">support@rubik-course.example</a></p>
+                    <p class="placeholder-text">Замените на реальный адрес поддержки</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">💬</div>
+                <div class="contact-info">
+                    <h4>WhatsApp</h4>
+                    <p><a href="https://wa.me/7XXXXXXXXXX" target="_blank" rel="noopener">Написать в WhatsApp</a></p>
+                    <p class="placeholder-text">Добавьте реальный номер в формате https://wa.me/7XXXXXXXXXX</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div class="contact-info">
+                    <h4>Telegram</h4>
+                    <p><a href="https://t.me/rubik_course_support" target="_blank" rel="noopener">Написать в Telegram</a></p>
+                    <p class="placeholder-text">Замените на реальный username или ссылку на бота/канал</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Часто задаваемые вопросы (FAQ)</h2>
+
+            <div class="faq-item" id="faq1">
+                <div class="faq-question" onclick="toggleFaq('faq1')">Как начать обучение?</div>
+                <div class="faq-answer">Перейдите на главную страницу и нажмите на этап «1. Крест». Курс построен последовательно: каждый этап открывается после прохождения предыдущего. Для сохранения прогресса рекомендуем войти в личный кабинет.</div>
+            </div>
+
+            <div class="faq-item" id="faq2">
+                <div class="faq-question" onclick="toggleFaq('faq2')">Нужно ли регистрироваться для прохождения курса?</div>
+                <div class="faq-answer">Нет, первый этап «Крест» доступен без регистрации. Но для сохранения прогресса, доступа к следующим этапам и личного кабинета нужно создать аккаунт (email/пароль или через Google).</div>
+            </div>
+
+            <div class="faq-item" id="faq3">
+                <div class="faq-question" onclick="toggleFaq('faq3')">Как сбросить пароль?</div>
+                <div class="faq-answer">На странице входа нажмите «Забыли пароль?» (функция будет добавлена). Если кнопки нет — напишите нам на почту поддержки, мы поможем восстановить доступ.</div>
+            </div>
+
+            <div class="faq-item" id="faq4">
+                <div class="faq-question" onclick="toggleFaq('faq4')">Можно ли проходить курс с телефона?</div>
+                <div class="faq-answer">Да, сайт адаптирован под мобильные устройства. Все уроки, схемы и таймер работают в браузере телефона без установки приложений.</div>
+            </div>
+
+            <div class="faq-item" id="faq5">
+                <div class="faq-question" onclick="toggleFaq('faq5')">Есть ли платные материалы?</div>
+                <div class="faq-answer">На данный момент весь базовый курс бесплатен. В будущем могут появиться расширенные материалы, но базовые этапы сборки останутся открытыми для всех.</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Сообщить об ошибке</h2>
+            <p>Нашли опечатку, неработающую ссылку или баг в таймере? Помогите нам сделать курс лучше.</p>
+            <p>Опишите проблему и, если возможно, прикрепите скриншот.</p>
+            <a href="mailto:support@rubik-course.example?subject=Ошибка%20на%20сайте%20rubik-course&body=Опишите%20проблему%20здесь%3A%0A%0AURL%20страницы%3A%20" class="btn">Написать об ошибке</a>
+            <p class="placeholder-text">Ссылка откроет почтовый клиент с заполненной темой и URL текущей страницы</p>
+        </div>
+
+        <div class="card">
+            <h2>Предложить улучшение</h2>
+            <p>Есть идея, как сделать курс удобнее, понятнее или интереснее? Мы открыты для предложений.</p>
+            <p>Расскажите, что бы вы хотели добавить или изменить.</p>
+            <a href="mailto:support@rubik-course.example?subject=Предложение%20по%20улучшению%20rubik-course&body=Ваше%20предложение%3A%0A%0A" class="btn btn-outline">Отправить идею</a>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initAuthMenu, doLogout } from './auth-guard.js';
+
+        // Инициализация меню авторизации (страница публичная, requireAuth не вызываем)
+        initAuthMenu();
+
+        // Глобальная функция для кнопки выхода в меню
+        window.logout = doLogout;
+    </script>
+    <script>
+        function toggleMenu() { document.getElementById('side-menu').classList.add('open'); }
+        function closeMenu() { document.getElementById('side-menu').classList.remove('open'); }
+
+        function toggleFaq(id) {
+            const item = document.getElementById(id);
+            item.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

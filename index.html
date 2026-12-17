@@ -58,7 +58,7 @@
         <a href="#">📖 База формул</a>
         <a href="#">⏱ Таймер</a>
         <a href="#">⚙️ Настройки</a>
-        <a href="#">❓ Помощь</a>
+        <a href="help.html">❓ Помощь</a>
         <button class="close-btn" id="menu-logout" style="display:none; text-align:left; font-size:1.1rem;" onclick="logout()">🚪 Выйти</button>
     </div>
 
@@ -81,12 +81,9 @@
     </main>
 
     <script type="module">
-        import { requireAuth, initAuthMenu, doLogout } from './auth-guard.js';
+        import { initAuthMenu, doLogout } from './auth-guard.js';
 
-        // Защита страницы: редирект на login.html если не авторизован
-        requireAuth();
-
-        // Инициализация меню авторизации
+        // Инициализация меню авторизации (без requireAuth — страница публичная)
         initAuthMenu();
 
         // Глобальная функция для кнопки выхода в меню
